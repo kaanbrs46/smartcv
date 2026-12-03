@@ -16,7 +16,7 @@ jobs:
         run: |
           docker build -t smartcv-test .
           docker run -d --name smartcv-test -p 127.0.0.1:8000:8000 smartcv-test
-          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/
+          curl --fail --silent --show-error --retry 15 --retry-all-errors --max-time 5 --retry-delay 2 http://127.0.0.1:8000/
       - name: Show container logs on failure
         if: failure()
         run: docker logs smartcv-test || true
