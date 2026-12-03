@@ -1,40 +1,40 @@
 # SmartCV
 
-A local resume-to-job comparison tool using transparent NLP-style keyword extraction and weighted lexical coverage. No paid LLM API or external resume processing service is required.
+[![CI](https://github.com/kaanbrs46/smartcv/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kaanbrs46/smartcv/actions/workflows/ci.yml)
 
-## Highlights
+[English introduction](INTRO.en.md) · [Türkçe tanıtım](INTRO.tr.md)
 
-- Paste resume text or upload a text-based PDF (3 MB, 15 pages maximum).
-- Compare a job description against normalized terms and a small alias dictionary.
-- Inspect matched/missing terms and evidence-based resume suggestions.
-- Responsive interface, OpenAPI documentation, input validation and automated tests.
+Compare a résumé with a job description in English or Turkish. The result shows a similarity score and which job terms were matched or missed.
 
-## Quick start
+## Screenshot
 
-```bash
-python -m venv .venv
-# Activate .venv (Windows: .venv\Scripts\Activate.ps1; Unix: source .venv/bin/activate)
-pip install -r requirements-dev.txt
-python -m uvicorn app.main:app --reload
+![SmartCV résumé comparison results](docs/screenshot.png)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser[Text or PDF] --> API[FastAPI]
+    API --> Extract[PDF text extraction]
+    API --> Match[TF-IDF and cosine similarity]
+    Extract --> Match
+    Match --> Result[Score and terms]
 ```
 
-Open http://127.0.0.1:8000 and select **Try example**. API docs: `/docs`.
+## Run locally
 
-```bash
-python -m pytest -q
-docker build -t smartcv .
-docker run --rm -p 127.0.0.1:8000:8000 smartcv
-```
+With Python 3.12, create and activate a virtual environment and run `pip install -r requirements-dev.txt`. Start the app with `python -m uvicorn app.main:app --reload` and open http://127.0.0.1:8000. The sample button fills in demo text.
 
-## How it works
+For Docker, run `docker build -t smartcv .` and `docker run --rm -p 127.0.0.1:8000:8000 smartcv`.
 
-Tokenizer → stop-word filtering → alias normalization → job term frequency → weighted coverage. Each unique job term contributes `1 + ln(frequency)`. The score is the sum of matched job term weights divided by all job term weights, times 100. Repeating words in the resume does not increase coverage. Results are computed in memory and not saved by the app.
+## How scoring works
 
-| Endpoint | Function |
-|---|---|
-| `POST /api/analyze` | JSON `{cv, job}` comparison |
-| `POST /api/analyze/pdf` | Multipart `{file, job}` comparison |
+The app normalizes Unicode, applies English or Turkish stop words, and canonicalizes common technical aliases. It calculates cosine similarity over two TF-IDF vectors. Résumé weights use binary term frequency so repeated keywords do not increase the score. The score uses both documents as its corpus and measures lexical similarity. Terms with distinct inflections can remain distinct. PDF uploads require extractable text.
 
-## Tradeoffs
+## Tests
 
-This is a learning project, not an ATS simulation, a hiring predictor or a trained AI model. English tokenization is intentionally simple; context, synonyms beyond the alias list, and semantic proficiency are not evaluated. Scanned PDFs require separate OCR. Run locally; an internet-facing service would need authentication, rate limiting, isolated PDF processing and upload limits at the reverse proxy.
+Run `python -m pytest -q` to check scoring, Turkish case normalization, request validation, and PDF extraction. API documentation is at `/docs`.
+
+## License
+
+[MIT](LICENSE)

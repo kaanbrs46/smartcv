@@ -10,6 +10,6 @@ SmartCV compares the terms in a résumé with those in a job description. It hel
 
 ## How it works
 
-FastAPI receives the text and uses pypdf to extract text from uploaded PDFs. The score measures weighted term overlap with the job description. Scanned PDFs require a separate OCR step.
+FastAPI receives the text and uses pypdf to extract text from uploaded PDFs. The score uses TF-IDF and cosine similarity. English and Turkish text are supported. Scanned PDFs require a separate OCR step.
 
 See the [README](README.md) for setup and testing instructions.

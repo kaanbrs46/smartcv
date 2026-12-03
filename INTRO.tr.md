@@ -10,6 +10,6 @@ SmartCV, bir özgeçmişteki terimleri iş ilanındaki terimlerle karşılaştı
 
 ## Nasıl çalışır?
 
-FastAPI metni alır ve PDF yüklemelerinde pypdf ile metin çıkarır. Puan, iş ilanındaki terimlerin ağırlıklı eşleşmesine dayanır ve taranmış PDF’ler için ayrı OCR gerekir. Puan, metinlerin sözcük düzeyindeki örtüşmesini gösterir.
+FastAPI metni alır ve PDF yüklemelerinde pypdf ile metin çıkarır. Puan, TF-IDF ve kosinüs benzerliğiyle hesaplanır. İngilizce ve Türkçe metinler desteklenir. Taranmış PDF’ler için ayrı OCR gerekir. Puan, metinlerin sözcük düzeyindeki örtüşmesini gösterir.
 
 Kurulum ve test adımları için [README](README.md) dosyasına bak.
