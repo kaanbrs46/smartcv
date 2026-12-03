@@ -38,7 +38,3 @@ Tokenizer → stop-word filtering → alias normalization → job term frequency
 ## Tradeoffs
 
 This is a learning project, not an ATS simulation, a hiring predictor or a trained AI model. English tokenization is intentionally simple; context, synonyms beyond the alias list, and semantic proficiency are not evaluated. Scanned PDFs require separate OCR. Run locally; an internet-facing service would need authentication, rate limiting, isolated PDF processing and upload limits at the reverse proxy.
-
-## Next steps
-
-Add phrase-level matching, a labeled evaluation dataset and optional semantic matching using embeddings; compare the results with this lexical baseline.
